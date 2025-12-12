@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:project/addApartment.dart';
 import 'dart:async';
+import 'drawer.dart';
+import 'apartments.dart';
 
 class Apartment {
   final int id;
@@ -91,40 +94,6 @@ class HomeController extends GetxController {
     }).toList();
 
     apartments.assignAll(filteredList);
-  }
-}
-
-class CustomDrawer extends StatelessWidget {
-  const CustomDrawer({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Drawer(
-      child: ListView(
-        padding: EdgeInsets.zero,
-        children: <Widget>[
-          const UserAccountsDrawerHeader(
-            accountName: Text("John Doe"),
-            accountEmail: Text("john@example.com"),
-            currentAccountPicture: CircleAvatar(
-              backgroundColor: Colors.white,
-              child: Icon(Icons.person, color: Color(0xFF0D47A1)),
-            ),
-            decoration: BoxDecoration(color: Color(0xFF0D47A1)),
-          ),
-          ListTile(
-            leading: const Icon(Icons.home),
-            title: const Text('Home'),
-            onTap: () => Get.back(),
-          ),
-          ListTile(
-            leading: const Icon(Icons.book_online),
-            title: const Text('My Bookings'),
-            onTap: () => Get.back(),
-          ),
-        ],
-      ),
-    );
   }
 }
 

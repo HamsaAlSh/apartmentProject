@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'apartmentInfo.dart';
+import 'drawer.dart';
 
 
-
-class HomeController extends GetxController {
+class ApartmentController extends GetxController {
   final apartments = <Apartment>[].obs;
   final isLoading = true.obs;
 
@@ -152,12 +152,13 @@ class ApartmentCard extends StatelessWidget {
 }
 
 class ApartmentView extends StatelessWidget {
-  final HomeController homeController = Get.put(HomeController());
+  final ApartmentController apartmentController = Get.put(ApartmentController());
   ApartmentView({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      endDrawer: const CustomDrawer(),
       appBar: AppBar(
         title: Text(
           "Apartments",
@@ -173,16 +174,16 @@ class ApartmentView extends StatelessWidget {
       ),
       body: SafeArea(
         child: Obx(() {
-          if (homeController.isLoading.value) {
+          if (apartmentController.isLoading.value) {
             return const Center(child: CircularProgressIndicator());
           }
-          if (homeController.apartments.isEmpty) {
+          if (apartmentController.apartments.isEmpty) {
             return const Center(child: Text("No apartments found.", style: TextStyle(color: Color(0xFF0D37A1))));
           }
           return ListView.builder(
-            itemCount: homeController.apartments.length,
+            itemCount: apartmentController.apartments.length,
             itemBuilder: (context, index) {
-              final apartment = homeController.apartments[index];
+              final apartment = apartmentController.apartments[index];
               return ApartmentCard(apartment: apartment);
             },
           );

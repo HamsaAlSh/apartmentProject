@@ -18,7 +18,7 @@ void main() {
           getPages: [
             GetPage(name: '/welcome', page: () => const WelcomePage()),
             /*GetPage(name: '/home', page: () =>  HomeView()),*/
-            GetPage(name: '/home', page: () =>  ApartmentView()),
+            GetPage(name: '/home', page: () =>  HomeView()),
         /*GetPage(name: '/home', page: () =>  AddApartmentView(),binding: BindingsBuilder(() {
         Get.lazyPut<AddApartmentController>(
         () => AddApartmentController(),);

@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
 import 'dart:io';
-
+import 'drawer.dart';
 
 const Color primaryDarkBlue = Color(0xFF0D47A1);
 const Color lightBackgroundColor = Color(0xFFF5F5F5);
@@ -99,6 +99,7 @@ class AddApartmentView extends GetView<AddApartmentController> {
     int maxLines = 1,
   }) {
     return Column(
+
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
@@ -219,6 +220,7 @@ class AddApartmentView extends GetView<AddApartmentController> {
   Widget build(BuildContext context) {
 
     return Scaffold(
+      endDrawer: const CustomDrawer(),
       backgroundColor: lightBackgroundColor,
       appBar: AppBar(
         title: const Text('Add New Apartment',style: TextStyle(fontWeight: FontWeight.bold,),),
